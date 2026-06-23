@@ -1,0 +1,51 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="clr-namespace:BookReaderTracking.ViewModels"
+    x:Class="BookReaderTracking.Views.BookList"
+    x:DataType="vm:BookListViewModel">
+
+    <StackPanel Margin="10" Spacing="10">
+
+        <TextBlock Text="Список Книг"
+            FontSize="20"
+            FontWeight="Bold" />
+
+        <TextBlock Text="{Binding ReadingPercentage}" />
+
+        <DataGrid ItemsSource="{Binding VisibleBooks}"
+            SelectedItem="{Binding SelectedBook}"
+            AutoGenerateColumns="False">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" />
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author}" />
+                <DataGridTextColumn Header="Статус чтения" Binding="{Binding ReadingStatus}" />
+
+                <DataGridTemplateColumn Header="Действия">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+
+                                <Button Content="Редактировать"
+                                    Command="{Binding $parent[ContentPage].DataContext.EditBookCommand}"
+                                    x:DataType="vm:BookListViewModel"
+                                    CommandParameter="{Binding}" />
+
+                                <Button Content="Удалить"
+                                    Command="{Binding $parent[ContentPage].DataContext.DeleteBookCommand}"
+                                    x:DataType="vm:BookListViewModel"
+                                    CommandParameter="{Binding}" />
+
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </StackPanel>
+
+</ContentPage>

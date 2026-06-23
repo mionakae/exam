@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BookReaderTracking.Views.BookEditor"
+        Width="500" Height="500"
+        Title="Добавление книги"
+        xmlns:vm="clr-namespace:BookReaderTracking.ViewModels"
+        x:DataType="vm:BookEditorViewModel">
+          <StackPanel Margin="10" Spacing="10">
+        <TextBlock Text="Добавление Книги"
+            FontSize="20"
+            FontWeight="Bold" />
+<!-- поля для ввода книги -->
+         <StackPanel Margin="10" Spacing="10">
+    <TextBlock Text="Добавить операцию"/>
+    <TextBox PlaceholderText="Автор"
+             Text="{Binding Author}"/>
+    <TextBox PlaceholderText="Название"
+             Text="{Binding Title}"/>
+             <TextBox PlaceholderText="Общее количество страниц"
+             Text="{Binding TotalPagesAmount}"/>
+    <TextBox PlaceholderText="Текущая страница"
+             Text="{Binding CurrentPage}"/>
+             <ComboBox 
+             PlaceholderText="Статус чтения"
+    ItemsSource="{Binding ReadingStatuses}"
+    SelectedItem="{Binding ReadingStatus}" />
+    <TextBlock 
+    Text="{Binding StatusMessage}"  
+    Foreground="Red"/> <!-- сообщение если не прошло валидацию (нету названия книги) -->
+    <Button Content="Сохранить"
+            Command="{Binding SaveCommand}"/>
+            <!-- кнопка созранить -->
+
+</StackPanel> 
+</StackPanel> 
+
+</Window>

@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        x:Class="BookReaderTracking.Views.MainWindow"
+        xmlns:vm="using:BookReaderTracking.ViewModels"
+        xmlns:views="using:BookReaderTracking.Views"
+        x:DataType="vm:MainWindowViewModel">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Добавление и редактирование книги" Command="{Binding AddBookCommand}" />
+            <MenuItem Header="_Карточка книги" Command="{Binding OpenBookCardCommand}" />
+            <MenuItem Header="_Статистика" Command="{Binding OpenStatisticsCommand}" />
+        </Menu>
+        <ContentControl Content="{Binding CurrentView}" />
+    </DockPanel>
+</Window>
