@@ -8,18 +8,22 @@ using BookReaderTracking.Services;
 namespace BookReaderTracking.ViewModels
 {
     public partial class MainWindowViewModel : ObservableObject
-    { //управление текущим видом
-        public LibraryService LibraryService { get; }
-        public BookListViewModel BookListVM { get; }
+    {
+        //управление текущим видом
+        private LibraryService _libraryService { get; }
 
         public MainWindowViewModel(LibraryService libraryService)
         {
-            LibraryService = libraryService;
-            BookListVM = new BookListViewModel(LibraryService.Books, this);
-            CurrentView = new BookList { DataContext = BookListVM }; //всегда сначала показывает экран список книг
+            _libraryService = libraryService;
+
+            CurrentView = new BookList
+            {
+                DataContext = new BookListViewModel(_libraryService, this)
+            }; //всегда сначала показывает экран список книг
         }
 
         private object _currentView;
+
         public object CurrentView
         {
             get => _currentView;
@@ -28,39 +32,41 @@ namespace BookReaderTracking.ViewModels
 
         [RelayCommand]
         private void OpenStatistics() //открыть статистику
-        { //создание statisticsview
+        {
+            //создание statisticsview
             CurrentView = new StatisticsView
             {
-                DataContext = new StatisticsViewModel(LibraryService, BackCommand)
+                DataContext = new StatisticsViewModel(_libraryService, BackCommand)
             };
         }
 
         [RelayCommand]
         private void OpenBookCard() //для экрана карточка книги
         {
-            CurrentView = new BookCard { 
-                DataContext = new BookCardViewModel() 
-                };
+            CurrentView = new BookCard
+            {
+                DataContext = new BookCardViewModel()
+            };
         }
 
         [RelayCommand]
         private void AddBook() //добавить книгу открывает релактор книги (bookeditor)
         {
-            var editor = new BookEditor(this);
+            var editor = new BookEditor(_libraryService);
             editor.Show();
         }
 
         [RelayCommand]
         private void Back()
         {
-            CurrentView = new BookList { DataContext = BookListVM };
+            CurrentView = new BookList { DataContext = new BookListViewModel(_libraryService, this) };
         }
 
         [RelayCommand]
         public void DeleteBook(Book book)
         {
             if (book != null)
-                LibraryService.Books.Remove(book);
+                _libraryService.Books.Remove(book);
         }
 
         [RelayCommand]
@@ -68,10 +74,11 @@ namespace BookReaderTracking.ViewModels
         public void EditBook(Book book)
         {
             if (book == null) return;
-            var window = new BookEditor(this);
+            var window = new BookEditor(_libraryService);
             var vm = window.DataContext as BookEditorViewModel;
             if (vm != null)
-            { //заполнение данных выбранной книги
+            {
+                //заполнение данных выбранной книги
                 vm.Title = book.Title;
                 vm.Author = book.Author;
                 vm.TotalPagesAmount = book.TotalPagesAmount;
@@ -80,6 +87,7 @@ namespace BookReaderTracking.ViewModels
                 vm.ReadingStatus = book.ReadingStatus;
                 vm.EditedBook = book;
             }
+
             window.Show();
         }
     }

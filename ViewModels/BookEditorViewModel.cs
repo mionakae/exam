@@ -3,18 +3,19 @@ using CommunityToolkit.Mvvm.Input;
 using System;
 using Avalonia.Controls;
 using BookReaderTracking.Models;
+using BookReaderTracking.Services;
 
 namespace BookReaderTracking.ViewModels
 {
     public partial class BookEditorViewModel : ObservableObject
     {
-        private readonly MainWindowViewModel _main;
         private readonly Window _window;
+        private readonly LibraryService _library;
 
-        public BookEditorViewModel(MainWindowViewModel main, Window window)
+        public BookEditorViewModel(LibraryService library, Window window)
         {
-            _main = main;
             _window = window;
+            _library = library;
         }
 
         [ObservableProperty] private string title;
@@ -59,7 +60,7 @@ namespace BookReaderTracking.ViewModels
                     Note = Note,
                     ReadingStatus = ReadingStatus
                 };
-                _main.LibraryService.Books.Add(newBook);
+                _library.Books.Add(newBook);
             }
 
             _window.Close(); 

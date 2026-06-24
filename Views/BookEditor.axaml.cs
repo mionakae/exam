@@ -1,15 +1,15 @@
 using Avalonia.Controls;
-using Avalonia.Interactivity;
+using BookReaderTracking.Services;
 using BookReaderTracking.ViewModels;
 
 namespace BookReaderTracking.Views
 {
     public partial class BookEditor : Window
     {
-        public BookEditor(MainWindowViewModel main)
+        public BookEditor(LibraryService library)
         {
             InitializeComponent();
-            DataContext = new BookEditorViewModel(main, this);
+            DataContext = new BookEditorViewModel(library, this);
         }
     }
 }
