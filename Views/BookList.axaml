@@ -28,14 +28,12 @@
                             <StackPanel Orientation="Horizontal" Spacing="5">
 
                                 <Button Content="Редактировать"
-                                    Command="{Binding $parent[ContentPage].DataContext.EditBookCommand}"
-                                    x:DataType="vm:BookListViewModel"
-                                    CommandParameter="{Binding}" />
+                                        Command="{Binding $parent[DataGrid].DataContext.EditBookCommand}"
+                                        CommandParameter="{Binding}" />
 
                                 <Button Content="Удалить"
-                                    Command="{Binding $parent[ContentPage].DataContext.DeleteBookCommand}"
-                                    x:DataType="vm:BookListViewModel"
-                                    CommandParameter="{Binding}" />
+                                        Command="{Binding $parent[DataGrid].DataContext.DeleteBookCommand}"
+                                        CommandParameter="{Binding}" />
 
                             </StackPanel>
                         </DataTemplate>
